@@ -482,5 +482,16 @@
         "subcategory": "贪心",
         "difficulty": "Easy",
         "status": false
+    },
+    {
+        "id": "Luogu_P1082_P1082",
+        "platform": "Luogu",
+        "contest_name": "P1082",
+        "contest_url": "https://www.luogu.com.cn/problem/P1082",
+        "problem_id": "P1082",
+        "category": "纯数论",
+        "subcategory": "乘法逆元",
+        "difficulty": "Template",
+        "status": false
     }
 ]
