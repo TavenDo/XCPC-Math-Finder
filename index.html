@@ -325,21 +325,16 @@
         async function fetchContestStats() {
             try {
                 const response = await fetch(`recent_xcpc_contests.json?_t=${Date.now()}`, { cache: 'no-store' });
-                if (response.ok) {
-                    const data = await response.json();
-                    document.getElementById('total-contests').innerText = data.length;
-                }
-            } catch (error) {
-                console.error("无法读取本地比赛数据:", error);
-                document.getElementById('total-contests').innerText = "0";
-            }
-
-            try {
+                if (!response.ok) throw new Error('contest catalogue load failed');
+                const data = await response.json();
                 const doneMap = JSON.parse(localStorage.getItem('xcpc_done_records')) || {};
-                const doneCount = Object.values(doneMap).filter(val => val === true).length;
-                document.getElementById('done-contests').innerText = doneCount;
+                document.getElementById('total-contests').innerText = data.length;
+                document.getElementById('done-contests').innerText = data.filter(c =>
+                    c.id in doneMap ? doneMap[c.id] === true : (c.legacy_ids || []).some(id => doneMap[id] === true)
+                ).length;
             } catch (error) {
-                console.error("无法读取本地存储记录:", error);
+                console.error("无法读取比赛数据:", error);
+                document.getElementById('total-contests').innerText = "0";
                 document.getElementById('done-contests').innerText = "0";
             }
         }
@@ -347,21 +342,15 @@
         async function fetchMathStats() {
             try {
                 const response = await fetch(`math_problems.json?_t=${Date.now()}`, { cache: 'no-store' });
-                if (response.ok) {
-                    const data = await response.json();
-                    document.getElementById('total-math').innerText = data.length;
-                }
-            } catch (error) {
-                console.error("无法读取本地数学题数据:", error);
-                document.getElementById('total-math').innerText = "0";
-            }
-
-            try {
+                if (!response.ok) throw new Error('math catalogue load failed');
+                const data = await response.json();
+                const approved = data.filter(p => (p.collection_status || 'approved') === 'approved');
                 const doneMap = JSON.parse(localStorage.getItem('math_done_records')) || {};
-                const doneCount = Object.values(doneMap).filter(val => val === true).length;
-                document.getElementById('done-math').innerText = doneCount;
+                document.getElementById('total-math').innerText = approved.length;
+                document.getElementById('done-math').innerText = approved.filter(p => doneMap[p.id] === true).length;
             } catch (error) {
-                console.error("无法读取本地数学题存储记录:", error);
+                console.error("无法读取数学题数据:", error);
+                document.getElementById('total-math').innerText = "0";
                 document.getElementById('done-math').innerText = "0";
             }
         }

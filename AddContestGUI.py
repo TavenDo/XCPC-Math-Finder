@@ -4,6 +4,7 @@ import json
 import os
 import datetime
 import re
+from contest_catalog import add_manual, read, write
 
 # 强制绑定脚本所在目录
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -15,23 +16,14 @@ DURATIONS_HOURS = {"5 小时 (标准 XCPC)": 18000, "4 小时": 14400, "3 小时
 def load_data():
     if not os.path.exists(FILE_PATH):
         return []
-    try:
-        with open(FILE_PATH, 'r', encoding='utf-8') as f:
-            content = f.read().strip()
-            if not content:
-                return []
-            return json.loads(content)
-    except Exception as e:
-        print(f"解析 JSON 失败: {e}")
-        return []
+    return read(FILE_PATH)
 
 def save_data(data):
     try:
-        with open(FILE_PATH, 'w', encoding='utf-8') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
+        write(FILE_PATH, data)
         return True
     except Exception as e:
-        messagebox.showerror("写入失败", f"无法保存文件: {e}")
+        messagebox.showerror("写入失败", str(e))
         return False
 
 class ContestApp:
@@ -126,7 +118,11 @@ class ContestApp:
         duration_seconds = DURATIONS_HOURS.get(duration_label, 18000)
         unique_id = self.generate_id(platform, url)
 
-        data = load_data()
+        try:
+            data = load_data()
+        except Exception as e:
+            messagebox.showerror('读取失败', str(e))
+            return
 
         # 查重逻辑
         if any(item.get('id') == unique_id for item in data):
@@ -143,7 +139,11 @@ class ContestApp:
         }
 
         # 增量插入，前台会自动按时间戳降序渲染
-        data.append(new_contest)
+        try:
+            add_manual(data, new_contest)
+        except ValueError as e:
+            messagebox.showerror('校验失败', str(e))
+            return
         if save_data(data):
             messagebox.showinfo("录入成功", f"比赛《{name}》已成功归档！")
             # 清空名称和链接，保留平台和日期以备连续录入同一时间的比赛

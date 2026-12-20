@@ -327,7 +327,7 @@
     <div class="toolbar">
         <div class="search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="search-input" placeholder="搜索细分小类、比赛名称或题号..." oninput="handleSearch()">
+            <input type="text" id="search-input" placeholder="搜索标签、题目名称、比赛或题号..." oninput="handleSearch()">
         </div>
     </div>
 
@@ -419,6 +419,16 @@
             if (e.key === 'Escape') closeThoughtModal();
         });
 
+        function escapeText(value) {
+            return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+        }
+
+        function renderTagList(problem) {
+            const labels = [...new Set(Object.values(problem.tags || {}).flat())].filter(Boolean);
+            if (!labels.length) return '';
+            return '<div style="margin-top:6px;color:#667085;font-size:0.85em">' + labels.map(escapeText).join(' · ') + '</div>';
+        }
+
         function renderMathView(filterKeyword = '') {
             mainContainer.innerHTML = '';
             const keyword = filterKeyword.toLowerCase();
@@ -429,7 +439,9 @@
                     const matchName = (item.contest_name || '').toLowerCase().includes(keyword);
                     const matchSub = (item.subcategory || '').toLowerCase().includes(keyword);
                     const matchId = (item.problem_id || '').toLowerCase().includes(keyword);
-                    return matchName || matchSub || matchId;
+                    const matchTags = Object.values(item.tags || {}).flat().some(tag => String(tag).toLowerCase().includes(keyword));
+                    const matchTitle = (item.title || '').toLowerCase().includes(keyword);
+                    return matchName || matchSub || matchId || matchTags || matchTitle;
                 });
             }
 
@@ -508,11 +520,11 @@
                                 </td>
                                 <td>${getDiffBadge(p.difficulty)}</td>
                                 <td>${getPlatformBadge(p.platform)}</td>
-                                <td><strong>${p.contest_name}</strong> - Problem ${p.problem_id}</td>
+                                <td><strong>${p.contest_name}</strong> - Problem ${p.problem_id}${p.title ? ' · ' + escapeText(p.title) : ''}${!hideSubtags ? renderTagList(p) : ''}</td>
                                 <td>
                                     <div class="action-cell">
                                         ${thoughtBtnHTML}
-                                        <a href="${p.contest_url}" target="_blank" class="link-btn">去切题 🚀</a>
+                                        <a href="${escapeText(p.problem_url || p.contest_url)}" target="_blank" rel="noopener" class="link-btn">去切题 🚀</a>
                                     </div>
                                 </td>
                             </tr>
@@ -541,7 +553,7 @@
             }).catch(() => [])
         ])
         .then(([problemsData, workData]) => {
-            globalMathData = Array.isArray(problemsData) ? problemsData : [];
+            globalMathData = Array.isArray(problemsData) ? problemsData.filter(p => (p.collection_status || 'approved') === 'approved') : [];
             globalMapWork = {};
             if (Array.isArray(workData)) {
                 workData.forEach(item => {

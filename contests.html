@@ -305,16 +305,16 @@
                 });
 
             processedData.forEach(contest => {
-                const isDone = doneMap[contest.id] || false;
+                const isDone = contest.id in doneMap ? doneMap[contest.id] === true : (contest.legacy_ids || []).some(id => doneMap[id] === true);
                 const tr = document.createElement('tr');
                 
                 tr.innerHTML = `
                     <td>
                         <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleDone('${contest.id}', ${isDone})">
                     </td>
-                    <td>${getPlatformBadge(contest.platform)}</td>
-                    <td>${contest.name}</td>
-                    <td><a href="${contest.url}" target="_blank" class="link-btn">跳转链接 🚀</a></td>
+                    <td>${contest.sources.map(source => getPlatformBadge(source.platform)).join(' ')}</td>
+                    <td>${contest.name}${contest.type === 'invitational' ? '（邀请赛）' : contest.type === 'regional' ? '（区域赛）' : contest.type === 'provincial' ? '（省/市赛）' : ''}${contest.match_status === 'provisional' ? '（链接待核对）' : ''}</td>
+                    <td>${contest.sources.map(source => `<a href="${source.url}" target="_blank" rel="noopener" class="link-btn">${source.platform} 🚀</a>`).join(' ')}</td>
                 `;
 
                 if (isDone) {
@@ -337,13 +337,15 @@
 
             if (confirm(message)) {
                 const doneMap = JSON.parse(localStorage.getItem('xcpc_done_records')) || {};
+                const contest = globalData.find(c => c.id === contestId);
+                for (const alias of contest?.legacy_ids || []) delete doneMap[alias];
                 doneMap[contestId] = !currentState;
                 localStorage.setItem('xcpc_done_records', JSON.stringify(doneMap));
             }
             renderTables();
         }
 
-        fetch('recent_xcpc_contests.json?_t=${Date.now()}',{ cache: 'no-store' })
+        fetch(`recent_xcpc_contests.json?_t=${Date.now()}`,{ cache: 'no-store' })
             .then(response => response.json())
             .then(data => {
                 globalData = data;

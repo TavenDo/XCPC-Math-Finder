@@ -1,497 +1,1217 @@
 [
-    {
-        "id": "Codeforces_106565_K",
-        "platform": "Codeforces",
-        "contest_name": "2026CC福建",
-        "contest_url": "https://codeforces.com/gym/106565",
-        "problem_id": "K",
-        "category": "计数问题",
-        "subcategory": "组合数学",
-        "difficulty": "Medium",
-        "status": false
+  {
+    "id": "Codeforces_106565_K",
+    "platform": "Codeforces",
+    "contest_name": "2026CC福建",
+    "contest_url": "https://codeforces.com/gym/106565",
+    "problem_id": "K",
+    "category": "计数问题",
+    "subcategory": "组合数学",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": "CF_106565",
+    "tags": {
+      "knowledge": [
+        "组合数学"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_106565_L",
-        "platform": "Codeforces",
-        "contest_name": "2026CC福建",
-        "contest_url": "https://codeforces.com/gym/106565",
-        "problem_id": "L",
-        "category": "概率与期望",
-        "subcategory": "合法方案/全部方案",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:gym:106565:K",
+    "title": null,
+    "problem_url": "https://codeforces.com/gym/106565/problem/K",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_106565_L",
+    "platform": "Codeforces",
+    "contest_name": "2026CC福建",
+    "contest_url": "https://codeforces.com/gym/106565",
+    "problem_id": "L",
+    "category": "概率与期望",
+    "subcategory": "合法方案/全部方案",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": "CF_106565",
+    "tags": {
+      "knowledge": [],
+      "algorithms": [],
+      "thinking": [
+        "合法方案/全部方案"
+      ],
+      "other": []
     },
-    {
-        "id": "Codeforces_106589_I",
-        "platform": "Codeforces",
-        "contest_name": "2026CC重庆",
-        "contest_url": "https://codeforces.com/gym/106589",
-        "problem_id": "I",
-        "category": "概率与期望",
-        "subcategory": "拆贡献",
-        "difficulty": "Hard",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:gym:106565:L",
+    "title": null,
+    "problem_url": "https://codeforces.com/gym/106565/problem/L",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_106589_I",
+    "platform": "Codeforces",
+    "contest_name": "2026CC重庆",
+    "contest_url": "https://codeforces.com/gym/106589",
+    "problem_id": "I",
+    "category": "概率与期望",
+    "subcategory": "拆贡献",
+    "difficulty": "Hard",
+    "status": false,
+    "contest_id": "CF_106589",
+    "tags": {
+      "knowledge": [],
+      "algorithms": [],
+      "thinking": [
+        "拆贡献"
+      ],
+      "other": []
     },
-    {
-        "id": "QOJ_3588_L",
-        "platform": "QOJ",
-        "contest_name": "2026ICPC深圳",
-        "contest_url": "https://qoj.ac/contest/3588",
-        "problem_id": "L",
-        "category": "概率与期望",
-        "subcategory": "拆贡献",
-        "difficulty": "Easy",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:gym:106589:I",
+    "title": null,
+    "problem_url": "https://codeforces.com/gym/106589/problem/I",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "QOJ_3588_L",
+    "platform": "QOJ",
+    "contest_name": "2026ICPC深圳",
+    "contest_url": "https://qoj.ac/contest/3588",
+    "problem_id": "L",
+    "category": "概率与期望",
+    "subcategory": "拆贡献",
+    "difficulty": "Easy",
+    "status": false,
+    "contest_id": "QOJ_3588",
+    "tags": {
+      "knowledge": [],
+      "algorithms": [],
+      "thinking": [
+        "拆贡献"
+      ],
+      "other": []
     },
-    {
-        "id": "QOJ_3588_K",
-        "platform": "QOJ",
-        "contest_name": "2026ICPC深圳",
-        "contest_url": "https://qoj.ac/contest/3588",
-        "problem_id": "K",
-        "category": "纯数论",
-        "subcategory": "枚举因子",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "QOJ:contest:3588:L",
+    "title": null,
+    "problem_url": null,
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "QOJ_3588_K",
+    "platform": "QOJ",
+    "contest_name": "2026ICPC深圳",
+    "contest_url": "https://qoj.ac/contest/3588",
+    "problem_id": "K",
+    "category": "纯数论",
+    "subcategory": "枚举因子",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": "QOJ_3588",
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "枚举因子"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "QOJ_3758_C",
-        "platform": "QOJ",
-        "contest_name": "2026IC南昌",
-        "contest_url": "https://qoj.ac/contest/3758",
-        "problem_id": "C",
-        "category": "线性代数",
-        "subcategory": "邻接矩阵",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "QOJ:contest:3588:K",
+    "title": null,
+    "problem_url": null,
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "QOJ_3758_C",
+    "platform": "QOJ",
+    "contest_name": "2026IC南昌",
+    "contest_url": "https://qoj.ac/contest/3758",
+    "problem_id": "C",
+    "category": "线性代数",
+    "subcategory": "邻接矩阵",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": "QOJ_3758",
+    "tags": {
+      "knowledge": [
+        "邻接矩阵"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "QOJ_3758_K",
-        "platform": "QOJ",
-        "contest_name": "2026IC南昌",
-        "contest_url": "https://qoj.ac/contest/3758",
-        "problem_id": "K",
-        "category": "线性代数",
-        "subcategory": "矩阵快速幂",
-        "difficulty": "Hard",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "QOJ:contest:3758:C",
+    "title": null,
+    "problem_url": null,
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "QOJ_3758_K",
+    "platform": "QOJ",
+    "contest_name": "2026IC南昌",
+    "contest_url": "https://qoj.ac/contest/3758",
+    "problem_id": "K",
+    "category": "线性代数",
+    "subcategory": "矩阵快速幂",
+    "difficulty": "Hard",
+    "status": false,
+    "contest_id": "QOJ_3758",
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "矩阵快速幂"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "QOJ_3758_L",
-        "platform": "QOJ",
-        "contest_name": "2026IC南昌",
-        "contest_url": "https://qoj.ac/contest/3758",
-        "problem_id": "L",
-        "category": "纯数论",
-        "subcategory": "欧拉函数",
-        "difficulty": "Hard",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "QOJ:contest:3758:K",
+    "title": null,
+    "problem_url": null,
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "QOJ_3758_L",
+    "platform": "QOJ",
+    "contest_name": "2026IC南昌",
+    "contest_url": "https://qoj.ac/contest/3758",
+    "problem_id": "L",
+    "category": "纯数论",
+    "subcategory": "欧拉函数",
+    "difficulty": "Hard",
+    "status": false,
+    "contest_id": "QOJ_3758",
+    "tags": {
+      "knowledge": [
+        "欧拉函数"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_106570_F",
-        "platform": "Codeforces",
-        "contest_name": "2026IC四川",
-        "contest_url": "https://codeforces.com/gym/106570",
-        "problem_id": "F",
-        "category": "纯数论",
-        "subcategory": "鸽巢原理",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "QOJ:contest:3758:L",
+    "title": null,
+    "problem_url": null,
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_106570_F",
+    "platform": "Codeforces",
+    "contest_name": "2026IC四川",
+    "contest_url": "https://codeforces.com/gym/106570",
+    "problem_id": "F",
+    "category": "纯数论",
+    "subcategory": "鸽巢原理",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": "CF_106570",
+    "tags": {
+      "knowledge": [],
+      "algorithms": [],
+      "thinking": [
+        "鸽巢原理"
+      ],
+      "other": []
     },
-    {
-        "id": "Codeforces_106534_K",
-        "platform": "Codeforces",
-        "contest_name": "2026CC黑龙江",
-        "contest_url": "https://codeforces.com/gym/106534",
-        "problem_id": "K",
-        "category": "计数问题",
-        "subcategory": "生成函数",
-        "difficulty": "Hard",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:gym:106570:F",
+    "title": null,
+    "problem_url": "https://codeforces.com/gym/106570/problem/F",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_106534_K",
+    "platform": "Codeforces",
+    "contest_name": "2026CC黑龙江",
+    "contest_url": "https://codeforces.com/gym/106534",
+    "problem_id": "K",
+    "category": "计数问题",
+    "subcategory": "生成函数",
+    "difficulty": "Hard",
+    "status": false,
+    "contest_id": "CF_106534",
+    "tags": {
+      "knowledge": [
+        "生成函数"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_106252_A",
-        "platform": "Codeforces",
-        "contest_name": "2025IC沈阳",
-        "contest_url": "https://codeforces.com/gym/106252",
-        "problem_id": "A",
-        "category": "Ad-hoc",
-        "subcategory": "二分答案",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:gym:106534:K",
+    "title": null,
+    "problem_url": "https://codeforces.com/gym/106534/problem/K",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_106252_A",
+    "platform": "Codeforces",
+    "contest_name": "2025IC沈阳",
+    "contest_url": "https://codeforces.com/gym/106252",
+    "problem_id": "A",
+    "category": "Ad-hoc",
+    "subcategory": "二分答案",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": "CF_106252",
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "二分答案"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_106252_E",
-        "platform": "Codeforces",
-        "contest_name": "2025IC沈阳",
-        "contest_url": "https://codeforces.com/gym/106252",
-        "problem_id": "E",
-        "category": "概率与期望",
-        "subcategory": "拆贡献",
-        "difficulty": "Hard",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:gym:106252:A",
+    "title": null,
+    "problem_url": "https://codeforces.com/gym/106252/problem/A",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_106252_E",
+    "platform": "Codeforces",
+    "contest_name": "2025IC沈阳",
+    "contest_url": "https://codeforces.com/gym/106252",
+    "problem_id": "E",
+    "category": "概率与期望",
+    "subcategory": "拆贡献",
+    "difficulty": "Hard",
+    "status": false,
+    "contest_id": "CF_106252",
+    "tags": {
+      "knowledge": [],
+      "algorithms": [],
+      "thinking": [
+        "拆贡献"
+      ],
+      "other": []
     },
-    {
-        "id": "Codeforces_106161_G",
-        "platform": "Codeforces",
-        "contest_name": "2025IC成都",
-        "contest_url": "https://codeforces.com/gym/106161",
-        "problem_id": "G",
-        "category": "纯数论",
-        "subcategory": "GCD",
-        "difficulty": "Easy",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:gym:106252:E",
+    "title": null,
+    "problem_url": "https://codeforces.com/gym/106252/problem/E",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_106161_G",
+    "platform": "Codeforces",
+    "contest_name": "2025IC成都",
+    "contest_url": "https://codeforces.com/gym/106161",
+    "problem_id": "G",
+    "category": "纯数论",
+    "subcategory": "GCD",
+    "difficulty": "Easy",
+    "status": false,
+    "contest_id": "CF_106161",
+    "tags": {
+      "knowledge": [
+        "GCD"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2125_D",
-        "platform": "Codeforces",
-        "contest_name": "CFe181",
-        "contest_url": "https://codeforces.com/contest/2125",
-        "problem_id": "D",
-        "category": "概率与期望",
-        "subcategory": "概率DP",
-        "difficulty": "Easy",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:gym:106161:G",
+    "title": null,
+    "problem_url": "https://codeforces.com/gym/106161/problem/G",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2125_D",
+    "platform": "Codeforces",
+    "contest_name": "CFe181",
+    "contest_url": "https://codeforces.com/contest/2125",
+    "problem_id": "D",
+    "category": "概率与期望",
+    "subcategory": "概率DP",
+    "difficulty": "Easy",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "概率DP"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2241_G",
-        "platform": "Codeforces",
-        "contest_name": "CF1107",
-        "contest_url": "https://codeforces.com/contest/2241",
-        "problem_id": "G",
-        "category": "纯数论",
-        "subcategory": "GCD",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2125:D",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2125/problem/D",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2241_G",
+    "platform": "Codeforces",
+    "contest_name": "CF1107",
+    "contest_url": "https://codeforces.com/contest/2241",
+    "problem_id": "G",
+    "category": "纯数论",
+    "subcategory": "GCD",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [
+        "GCD"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2238_F",
-        "platform": "Codeforces",
-        "contest_name": "CF1106",
-        "contest_url": "https://codeforces.com/contest/2238",
-        "problem_id": "F",
-        "category": "计数问题",
-        "subcategory": "卡特兰数",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2241:G",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2241/problem/G",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2238_F",
+    "platform": "Codeforces",
+    "contest_name": "CF1106",
+    "contest_url": "https://codeforces.com/contest/2238",
+    "problem_id": "F",
+    "category": "计数问题",
+    "subcategory": "卡特兰数",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [
+        "卡特兰数"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2200_G",
-        "platform": "Codeforces",
-        "contest_name": "CF1084",
-        "contest_url": "https://codeforces.com/contest/2200",
-        "problem_id": "G",
-        "category": "概率与期望",
-        "subcategory": "拆贡献",
-        "difficulty": "Easy",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2238:F",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2238/problem/F",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2200_G",
+    "platform": "Codeforces",
+    "contest_name": "CF1084",
+    "contest_url": "https://codeforces.com/contest/2200",
+    "problem_id": "G",
+    "category": "概率与期望",
+    "subcategory": "拆贡献",
+    "difficulty": "Easy",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [],
+      "thinking": [
+        "拆贡献"
+      ],
+      "other": []
     },
-    {
-        "id": "Codeforces_2089_C",
-        "platform": "Codeforces",
-        "contest_name": "CF1012",
-        "contest_url": "https://codeforces.com/contest/2089",
-        "problem_id": "C",
-        "category": "概率与期望",
-        "subcategory": "期望DP",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2200:G",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2200/problem/G",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2089_C",
+    "platform": "Codeforces",
+    "contest_name": "CF1012",
+    "contest_url": "https://codeforces.com/contest/2089",
+    "problem_id": "C",
+    "category": "概率与期望",
+    "subcategory": "期望DP",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "期望DP"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2233_E",
-        "platform": "Codeforces",
-        "contest_name": "CFe191",
-        "contest_url": "https://codeforces.com/contest/2233",
-        "problem_id": "E",
-        "category": "计数问题",
-        "subcategory": "组合数学",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2089:C",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2089/problem/C",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2233_E",
+    "platform": "Codeforces",
+    "contest_name": "CFe191",
+    "contest_url": "https://codeforces.com/contest/2233",
+    "problem_id": "E",
+    "category": "计数问题",
+    "subcategory": "组合数学",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [
+        "组合数学"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2234_E",
-        "platform": "Codeforces",
-        "contest_name": "CF1102",
-        "contest_url": "https://codeforces.com/contest/2234",
-        "problem_id": "E",
-        "category": "计数问题",
-        "subcategory": "笛卡尔树",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2233:E",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2233/problem/E",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2234_E",
+    "platform": "Codeforces",
+    "contest_name": "CF1102",
+    "contest_url": "https://codeforces.com/contest/2234",
+    "problem_id": "E",
+    "category": "计数问题",
+    "subcategory": "笛卡尔树",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "笛卡尔树"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2236_F",
-        "platform": "Codeforces",
-        "contest_name": "CF1103",
-        "contest_url": "https://codeforces.com/contest/2236",
-        "problem_id": "F",
-        "category": "计数问题",
-        "subcategory": "背包",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2234:E",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2234/problem/E",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2236_F",
+    "platform": "Codeforces",
+    "contest_name": "CF1103",
+    "contest_url": "https://codeforces.com/contest/2236",
+    "problem_id": "F",
+    "category": "计数问题",
+    "subcategory": "背包",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "背包"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_problem_F",
-        "platform": "Codeforces",
-        "contest_name": "CFe188",
-        "contest_url": "https://codeforces.com/contest/2204",
-        "problem_id": "F",
-        "category": "计数问题",
-        "subcategory": "拆贡献",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2236:F",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2236/problem/F",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_problem_F",
+    "platform": "Codeforces",
+    "contest_name": "CFe188",
+    "contest_url": "https://codeforces.com/contest/2204",
+    "problem_id": "F",
+    "category": "计数问题",
+    "subcategory": "拆贡献",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [],
+      "thinking": [
+        "拆贡献"
+      ],
+      "other": []
     },
-    {
-        "id": "Codeforces_106628_L",
-        "platform": "Codeforces",
-        "contest_name": "Game of Coders 5.0 | Finals",
-        "contest_url": "https://codeforces.com/gym/106628",
-        "problem_id": "L",
-        "category": "纯数论",
-        "subcategory": "拉格朗日插值",
-        "difficulty": "Hard",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2204:F",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2204/problem/F",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_106628_L",
+    "platform": "Codeforces",
+    "contest_name": "Game of Coders 5.0 | Finals",
+    "contest_url": "https://codeforces.com/gym/106628",
+    "problem_id": "L",
+    "category": "纯数论",
+    "subcategory": "拉格朗日插值",
+    "difficulty": "Hard",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [
+        "拉格朗日插值"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2256_D",
-        "platform": "Codeforces",
-        "contest_name": "CF1116",
-        "contest_url": "https://codeforces.com/contest/2256",
-        "problem_id": "D",
-        "category": "计数问题",
-        "subcategory": "组合数学",
-        "difficulty": "Easy",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:gym:106628:L",
+    "title": null,
+    "problem_url": "https://codeforces.com/gym/106628/problem/L",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2256_D",
+    "platform": "Codeforces",
+    "contest_name": "CF1116",
+    "contest_url": "https://codeforces.com/contest/2256",
+    "problem_id": "D",
+    "category": "计数问题",
+    "subcategory": "组合数学",
+    "difficulty": "Easy",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [
+        "组合数学"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Luogu_P4861_P4861",
-        "platform": "Luogu",
-        "contest_name": "Luogu",
-        "contest_url": "https://www.luogu.com.cn/problem/P4861",
-        "problem_id": "P4861",
-        "category": "纯数论",
-        "subcategory": "原根与阶",
-        "difficulty": "Template",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2256:D",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2256/problem/D",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Luogu_P4861_P4861",
+    "platform": "Luogu",
+    "contest_name": "Luogu",
+    "contest_url": "https://www.luogu.com.cn/problem/P4861",
+    "problem_id": "P4861",
+    "category": "纯数论",
+    "subcategory": "原根与阶",
+    "difficulty": "Template",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [
+        "原根与阶"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2229_E",
-        "platform": "Codeforces",
-        "contest_name": "CF1100",
-        "contest_url": "https://codeforces.com/contest/2229",
-        "problem_id": "E",
-        "category": "计数问题",
-        "subcategory": "DP",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Luogu:problem:P4861",
+    "title": null,
+    "problem_url": "https://www.luogu.com.cn/problem/P4861",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2229_E",
+    "platform": "Codeforces",
+    "contest_name": "CF1100",
+    "contest_url": "https://codeforces.com/contest/2229",
+    "problem_id": "E",
+    "category": "计数问题",
+    "subcategory": "DP",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "DP"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "QOJ_2562_M",
-        "platform": "QOJ",
-        "contest_name": "2025ICPC西安",
-        "contest_url": "https://qoj.ac/contest/2562",
-        "problem_id": "M",
-        "category": "计数问题",
-        "subcategory": "DP",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2229:E",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2229/problem/E",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "QOJ_2562_M",
+    "platform": "QOJ",
+    "contest_name": "2025ICPC西安",
+    "contest_url": "https://qoj.ac/contest/2562",
+    "problem_id": "M",
+    "category": "计数问题",
+    "subcategory": "DP",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": "QOJ_2562",
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "DP"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Luogu_P1868_P1868",
-        "platform": "Luogu",
-        "contest_name": "P1868",
-        "contest_url": "https://www.luogu.com.cn/problem/P1868",
-        "problem_id": "P1868",
-        "category": "计数问题",
-        "subcategory": "DP",
-        "difficulty": "Easy",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "QOJ:contest:2562:M",
+    "title": null,
+    "problem_url": null,
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Luogu_P1868_P1868",
+    "platform": "Luogu",
+    "contest_name": "P1868",
+    "contest_url": "https://www.luogu.com.cn/problem/P1868",
+    "problem_id": "P1868",
+    "category": "计数问题",
+    "subcategory": "DP",
+    "difficulty": "Easy",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "DP"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Luogu_P2679_P2679",
-        "platform": "Luogu",
-        "contest_name": "P2679",
-        "contest_url": "https://www.luogu.com.cn/problem/P2679",
-        "problem_id": "P2679",
-        "category": "计数问题",
-        "subcategory": "DP",
-        "difficulty": "Easy",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Luogu:problem:P1868",
+    "title": null,
+    "problem_url": "https://www.luogu.com.cn/problem/P1868",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Luogu_P2679_P2679",
+    "platform": "Luogu",
+    "contest_name": "P2679",
+    "contest_url": "https://www.luogu.com.cn/problem/P2679",
+    "problem_id": "P2679",
+    "category": "计数问题",
+    "subcategory": "DP",
+    "difficulty": "Easy",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "DP"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Luogu_P3558_P3558",
-        "platform": "Luogu",
-        "contest_name": "P3558",
-        "contest_url": "https://www.luogu.com.cn/problem/P3558",
-        "problem_id": "P3558",
-        "category": "计数问题",
-        "subcategory": "DP",
-        "difficulty": "Easy",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Luogu:problem:P2679",
+    "title": null,
+    "problem_url": "https://www.luogu.com.cn/problem/P2679",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Luogu_P3558_P3558",
+    "platform": "Luogu",
+    "contest_name": "P3558",
+    "contest_url": "https://www.luogu.com.cn/problem/P3558",
+    "problem_id": "P3558",
+    "category": "计数问题",
+    "subcategory": "DP",
+    "difficulty": "Easy",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "DP"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2266_E",
-        "platform": "Codeforces",
-        "contest_name": "CF1102",
-        "contest_url": "https://codeforces.com/contest/2266",
-        "problem_id": "E",
-        "category": "纯数论",
-        "subcategory": "枚举因子",
-        "difficulty": "Easy",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Luogu:problem:P3558",
+    "title": null,
+    "problem_url": "https://www.luogu.com.cn/problem/P3558",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2266_E",
+    "platform": "Codeforces",
+    "contest_name": "CF1102",
+    "contest_url": "https://codeforces.com/contest/2266",
+    "problem_id": "E",
+    "category": "纯数论",
+    "subcategory": "枚举因子",
+    "difficulty": "Easy",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "枚举因子"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2266_G",
-        "platform": "Codeforces",
-        "contest_name": "CF1122",
-        "contest_url": "https://codeforces.com/contest/2266",
-        "problem_id": "G",
-        "category": "纯数论",
-        "subcategory": "GCD",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2266:E",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2266/problem/E",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2266_G",
+    "platform": "Codeforces",
+    "contest_name": "CF1122",
+    "contest_url": "https://codeforces.com/contest/2266",
+    "problem_id": "G",
+    "category": "纯数论",
+    "subcategory": "GCD",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [
+        "GCD"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Luogu_P2568_P2568",
-        "platform": "Luogu",
-        "contest_name": "P2568",
-        "contest_url": "https://www.luogu.com.cn/problem/P2568",
-        "problem_id": "P2568",
-        "category": "纯数论",
-        "subcategory": "GCD",
-        "difficulty": "Easy",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2266:G",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2266/problem/G",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Luogu_P2568_P2568",
+    "platform": "Luogu",
+    "contest_name": "P2568",
+    "contest_url": "https://www.luogu.com.cn/problem/P2568",
+    "problem_id": "P2568",
+    "category": "纯数论",
+    "subcategory": "GCD",
+    "difficulty": "Easy",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [
+        "GCD"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Luogu_P2398_P2398",
-        "platform": "Luogu",
-        "contest_name": "P2398",
-        "contest_url": "https://www.luogu.com.cn/problem/P2398",
-        "problem_id": "P2398",
-        "category": "纯数论",
-        "subcategory": "欧拉反演",
-        "difficulty": "Template",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Luogu:problem:P2568",
+    "title": null,
+    "problem_url": "https://www.luogu.com.cn/problem/P2568",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Luogu_P2398_P2398",
+    "platform": "Luogu",
+    "contest_name": "P2398",
+    "contest_url": "https://www.luogu.com.cn/problem/P2398",
+    "problem_id": "P2398",
+    "category": "纯数论",
+    "subcategory": "欧拉反演",
+    "difficulty": "Template",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [
+        "欧拉反演"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Luogu_P4139_P4139",
-        "platform": "Luogu",
-        "contest_name": "P4139",
-        "contest_url": "https://www.luogu.com.cn/problem/P4139",
-        "problem_id": "P4139",
-        "category": "纯数论",
-        "subcategory": "拓展欧拉定理",
-        "difficulty": "Template",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Luogu:problem:P2398",
+    "title": null,
+    "problem_url": "https://www.luogu.com.cn/problem/P2398",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Luogu_P4139_P4139",
+    "platform": "Luogu",
+    "contest_name": "P4139",
+    "contest_url": "https://www.luogu.com.cn/problem/P4139",
+    "problem_id": "P4139",
+    "category": "纯数论",
+    "subcategory": "拓展欧拉定理",
+    "difficulty": "Template",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [
+        "拓展欧拉定理"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2262_C",
-        "platform": "Codeforces",
-        "contest_name": "CF1120",
-        "contest_url": "https://codeforces.com/contest/2262",
-        "problem_id": "C",
-        "category": "计数问题",
-        "subcategory": "组合数学",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Luogu:problem:P4139",
+    "title": null,
+    "problem_url": "https://www.luogu.com.cn/problem/P4139",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2262_C",
+    "platform": "Codeforces",
+    "contest_name": "CF1120",
+    "contest_url": "https://codeforces.com/contest/2262",
+    "problem_id": "C",
+    "category": "计数问题",
+    "subcategory": "组合数学",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [
+        "组合数学"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "QOJ_2609_K",
-        "platform": "QOJ",
-        "contest_name": "2025IC武汉",
-        "contest_url": "https://qoj.ac/contest/2609",
-        "problem_id": "K",
-        "category": "Ad-hoc",
-        "subcategory": "贪心",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2262:C",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2262/problem/C",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "QOJ_2609_K",
+    "platform": "QOJ",
+    "contest_name": "2025IC武汉",
+    "contest_url": "https://qoj.ac/contest/2609",
+    "problem_id": "K",
+    "category": "Ad-hoc",
+    "subcategory": "贪心",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": "QOJ_2609",
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "贪心"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2201_C",
-        "platform": "Codeforces",
-        "contest_name": "CF1082",
-        "contest_url": "https://codeforces.com/contest/2201",
-        "problem_id": "C",
-        "category": "计数问题",
-        "subcategory": "DP",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "QOJ:contest:2609:K",
+    "title": null,
+    "problem_url": null,
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2201_C",
+    "platform": "Codeforces",
+    "contest_name": "CF1082",
+    "contest_url": "https://codeforces.com/contest/2201",
+    "problem_id": "C",
+    "category": "计数问题",
+    "subcategory": "DP",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "DP"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2266_F",
-        "platform": "Codeforces",
-        "contest_name": "CF1122",
-        "contest_url": "https://codeforces.com/contest/2266",
-        "problem_id": "F",
-        "category": "Ad-hoc",
-        "subcategory": "二分答案",
-        "difficulty": "Easy",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2201:C",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2201/problem/C",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2266_F",
+    "platform": "Codeforces",
+    "contest_name": "CF1122",
+    "contest_url": "https://codeforces.com/contest/2266",
+    "problem_id": "F",
+    "category": "Ad-hoc",
+    "subcategory": "二分答案",
+    "difficulty": "Easy",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "二分答案"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Codeforces_2196_C2",
-        "platform": "Codeforces",
-        "contest_name": "CF1079",
-        "contest_url": "https://codeforces.com/contest/2196",
-        "problem_id": "C2",
-        "category": "Ad-hoc",
-        "subcategory": "DP",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2266:F",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2266/problem/F",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Codeforces_2196_C2",
+    "platform": "Codeforces",
+    "contest_name": "CF1079",
+    "contest_url": "https://codeforces.com/contest/2196",
+    "problem_id": "C2",
+    "category": "Ad-hoc",
+    "subcategory": "DP",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "DP"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Luogu_P11005_P11005",
-        "platform": "Luogu",
-        "contest_name": "P11005",
-        "contest_url": "https://www.luogu.com.cn/problem/P11005",
-        "problem_id": "P11005",
-        "category": "每日一题",
-        "subcategory": "DSU",
-        "difficulty": "Easy",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Codeforces:contest:2196:C2",
+    "title": null,
+    "problem_url": "https://codeforces.com/contest/2196/problem/C2",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Luogu_P11005_P11005",
+    "platform": "Luogu",
+    "contest_name": "P11005",
+    "contest_url": "https://www.luogu.com.cn/problem/P11005",
+    "problem_id": "P11005",
+    "category": "每日一题",
+    "subcategory": "DSU",
+    "difficulty": "Easy",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "DSU"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "QOJ_2567_K",
-        "platform": "QOJ",
-        "contest_name": "25IC成都",
-        "contest_url": "https://qoj.ac/contest/2567",
-        "problem_id": "K",
-        "category": "计数问题",
-        "subcategory": "拆贡献",
-        "difficulty": "Medium",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Luogu:problem:P11005",
+    "title": null,
+    "problem_url": "https://www.luogu.com.cn/problem/P11005",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "QOJ_2567_K",
+    "platform": "QOJ",
+    "contest_name": "25IC成都",
+    "contest_url": "https://qoj.ac/contest/2567",
+    "problem_id": "K",
+    "category": "计数问题",
+    "subcategory": "拆贡献",
+    "difficulty": "Medium",
+    "status": false,
+    "contest_id": "CF_106161",
+    "tags": {
+      "knowledge": [],
+      "algorithms": [],
+      "thinking": [
+        "拆贡献"
+      ],
+      "other": []
     },
-    {
-        "id": "Luogu_P4549_P4549",
-        "platform": "Luogu",
-        "contest_name": "P4549",
-        "contest_url": "https://www.luogu.com.cn/problem/P4549",
-        "problem_id": "P4549",
-        "category": "纯数论",
-        "subcategory": "裴蜀定理",
-        "difficulty": "Template",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "QOJ:contest:2567:K",
+    "title": null,
+    "problem_url": null,
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Luogu_P4549_P4549",
+    "platform": "Luogu",
+    "contest_name": "P4549",
+    "contest_url": "https://www.luogu.com.cn/problem/P4549",
+    "problem_id": "P4549",
+    "category": "纯数论",
+    "subcategory": "裴蜀定理",
+    "difficulty": "Template",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [
+        "裴蜀定理"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Luogu_P16795_P16795",
-        "platform": "Luogu",
-        "contest_name": "P16795",
-        "contest_url": "https://www.luogu.com.cn/problem/P16795",
-        "problem_id": "P16795",
-        "category": "每日一题",
-        "subcategory": "贪心",
-        "difficulty": "Easy",
-        "status": false
+    "collection_status": "approved",
+    "source_key": "Luogu:problem:P4549",
+    "title": null,
+    "problem_url": "https://www.luogu.com.cn/problem/P4549",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Luogu_P16795_P16795",
+    "platform": "Luogu",
+    "contest_name": "P16795",
+    "contest_url": "https://www.luogu.com.cn/problem/P16795",
+    "problem_id": "P16795",
+    "category": "每日一题",
+    "subcategory": "贪心",
+    "difficulty": "Easy",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [],
+      "algorithms": [
+        "贪心"
+      ],
+      "thinking": [],
+      "other": []
     },
-    {
-        "id": "Luogu_P1082_P1082",
-        "platform": "Luogu",
-        "contest_name": "P1082",
-        "contest_url": "https://www.luogu.com.cn/problem/P1082",
-        "problem_id": "P1082",
-        "category": "纯数论",
-        "subcategory": "乘法逆元",
-        "difficulty": "Template",
-        "status": false
-    }
+    "collection_status": "approved",
+    "source_key": "Luogu:problem:P16795",
+    "title": null,
+    "problem_url": "https://www.luogu.com.cn/problem/P16795",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  },
+  {
+    "id": "Luogu_P1082_P1082",
+    "platform": "Luogu",
+    "contest_name": "P1082",
+    "contest_url": "https://www.luogu.com.cn/problem/P1082",
+    "problem_id": "P1082",
+    "category": "纯数论",
+    "subcategory": "乘法逆元",
+    "difficulty": "Template",
+    "status": false,
+    "contest_id": null,
+    "tags": {
+      "knowledge": [
+        "乘法逆元"
+      ],
+      "algorithms": [],
+      "thinking": [],
+      "other": []
+    },
+    "collection_status": "approved",
+    "source_key": "Luogu:problem:P1082",
+    "title": null,
+    "problem_url": "https://www.luogu.com.cn/problem/P1082",
+    "platform_rating": null,
+    "recommendation": null,
+    "added_at": null
+  }
 ]

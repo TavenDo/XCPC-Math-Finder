@@ -1,145 +1,127 @@
-import requests
-import json
-import os
-import time
-from bs4 import BeautifulSoup
+"""Fetch source listings into a review queue; never overwrite curated contest data.
+
+Usage: python Getter.py [--dry-run] [--source cf|qoj|all]
+"""
+import argparse
 import re
-from datetime import datetime, timezone
+from urllib.parse import urljoin
+from contest_catalog import *
 
-FILE_PATH = "recent_xcpc_contests.json"
+# English aliases for the domestic stations already present, plus common new stations.
+PLACES = dict(zip(
+    "beijing tianjin shanghai chongqing hebei shanxi liaoning jilin heilongjiang jiangsu zhejiang anhui fujian jiangxi shandong henan hubei hunan guangdong hainan sichuan guizhou yunnan shaanxi gansu qinghai guangxi xinjiang hong-kong macao macau taiwan taichung taoyuan taipei hsinchu nanjing hangzhou wuhan chengdu xian shenyang jinan qingdao kunming nanchang shenzhen zhengzhou harbin changchun hefei guilin qinhuangdao xiamen mianyang weihai xuzhou jiaozuo yinchuan nanning urumqi guangzhou changsha fuzhou suzhou ningbo dalian wenzhou lanzhou".split(),
+    "北京 天津 上海 重庆 河北 山西 辽宁 吉林 黑龙江 江苏 浙江 安徽 福建 江西 山东 河南 湖北 湖南 广东 海南 四川 贵州 云南 陕西 甘肃 青海 广西 新疆 香港 澳门 澳门 台湾 台中 桃园 台北 新竹 南京 杭州 武汉 成都 西安 沈阳 济南 青岛 昆明 南昌 深圳 郑州 哈尔滨 长春 合肥 桂林 秦皇岛 厦门 绵阳 威海 徐州 焦作 银川 南宁 乌鲁木齐 广州 长沙 福州 苏州 宁波 大连 温州 兰州".split()))
+PLACES.update({"xi'an":"西安","hong kong":"香港","taipei-hsinchu":"台北新竹","taipei hsinchu":"台北新竹","inner mongolia":"内蒙古","northeast":"东北"})
 
-def load_existing_data():
-    if not os.path.exists(FILE_PATH):
-        return {}
-    try:
-        with open(FILE_PATH, "r", encoding="utf-8") as f:
-            data = json.load(f)
-            return {item["id"]: item for item in data}
-    except Exception as e:
-        print(f"读取旧数据失败: {e}")
-        return {}
+def classify_candidate(name, known=False):
+    if not re.search(r"\b(?:ICPC|CCPC)\b|(?:ICPC|CCPC)",name,re.I): return None
+    # Universal Cup mirrors may contain a legitimate XCPC event; ignore the mirror suffix.
+    main=re.split(r"\([^)]*Universal Cup",name,flags=re.I)[0]
+    if EXCLUDED.search(main) or re.search(r"EC[- ]?Final|EC[- ]?Online",main,re.I): return None
+    year=re.search(r"20\d{2}",main)
+    if not year: return None
+    series=re.search(r"CCPC|ICPC",main,re.I)[0].upper()
+    kind="unspecified"
+    for k,pat in [("provincial",r"省赛|省级|市赛|provincial"),("invitational",r"邀请赛|invitational"),("regional",r"区域赛|regional")]:
+        if re.search(pat,main,re.I): kind=k; break
+    location=None
+    for alias,cn in sorted(PLACES.items(),key=lambda x:-len(x[0])):
+        if re.search(r"(?<![A-Za-z])"+re.escape(alias)+r"(?![A-Za-z])",main,re.I):
+            location=cn; break
+    if not location:
+        for cn in sorted(set(PLACES.values()),key=lambda x:-len(x)):
+            if cn in main: location=cn; break
+    # Unknown stations aren't discarded: China-marked or ICPC/CCPC candidates remain reviewable.
+    scope="likely_domestic" if location or re.search(r"\bChina\b|中国|CCPC",main,re.I) else "unverified"
+    return {"year":int(year[0]),"series":series,"location":location,"type":kind,"scope":scope}
 
-def fix_legacy_timestamps(existing_dict):
-    """专门用于修复旧 JSON 数据中 timestamp 为 0 的记录"""
-    fixed_count = 0
-    for contest_id, item in existing_dict.items():
-        if item.get("platform") == "Codeforces" and item.get("timestamp", 0) == 0:
-            name = item.get("name", "")
-            year_match = re.search(r'(20\d{2})', name)
-            if year_match:
-                year = int(year_match.group(1))
-                dt = datetime(year, 1, 1, tzinfo=timezone.utc)
-                item["timestamp"] = int(dt.timestamp())
-                fixed_count += 1
-                print(f"🔧 修复历史时间戳: {name} -> {year}年")
-    return fixed_count
+def fetch_cf(session):
+    r=session.get("https://codeforces.com/api/contest.list",params={"gym":"true"},timeout=30)
+    r.raise_for_status()
+    data=r.json()
+    if data["status"]!="OK": raise RuntimeError(str(data.get("comment")))
+    for c in data["result"]:
+        if c.get("phase")!="FINISHED": continue
+        yield {"platform":"Codeforces","name":c["name"],"url":f"https://codeforces.com/gym/{c['id']}",
+               "timestamp":c.get("startTimeSeconds",0),"duration":c.get("durationSeconds",0)}
 
-def fetch_cf_contests():
-    print("🌍 正在连接 Codeforces API...")
-    url = "https://codeforces.com/api/contest.list?gym=true"
-    for attempt in range(3):
-        try:
-            response = requests.get(url, timeout=15)
-            if response.status_code == 200:
-                data = response.json()
-                if data["status"] == "OK":
-                    results = []
-                    for contest in data["result"]:
-                        name = contest.get("name", "")
-                        is_xcpc = "ICPC" in name or "CCPC" in name
-                        is_recent = any(year in name for year in ["2023", "2024", "2025", "2026","2027","2028"])
-                        if is_xcpc and is_recent:
-                            timestamp = contest.get("startTimeSeconds", 0)
-                            if timestamp == 0:
-                                year_match = re.search(r'(20\d{2})', name)
-                                if year_match:
-                                    year = int(year_match.group(1))
-                                    dt = datetime(year, 1, 1, tzinfo=timezone.utc)
-                                    timestamp = int(dt.timestamp())
-                            results.append({
-                                "id": f"CF_{contest['id']}",
-                                "platform": "Codeforces",
-                                "name": name,
-                                "url": f"https://codeforces.com/gym/{contest['id']}",
-                                "timestamp": timestamp,
-                                "duration": contest.get("durationSeconds", 0)
-                            })
-                    return results
-        except requests.exceptions.RequestException as e:
-            print(f"⚠️ 第 {attempt + 1} 次请求 CF 失败: {e}")
-            time.sleep(3)
-    print("❌ CF 抓取彻底失败。")
-    return []
-
-def fetch_qoj_contests():
-    print("🌍 正在解析 QOJ 网页数据并推算时间戳...")
-    url = "https://qoj.ac/contests"
-    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
-    
-    try:
-        response = requests.get(url, headers=headers, timeout=15)
-        if response.status_code != 200: 
-            return []
-            
-        soup = BeautifulSoup(response.text, 'html.parser')
-        results = []
-        current_year = 2026
-        
-        for link in soup.find_all('a'):
-            href = link.get('href', '')
-            name = link.text.strip()
-            
-            if href.startswith('/contest/') and any(kw in name for kw in ["ICPC", "CCPC", "Universal Cup"]):
-                raw_id = href.split('/')[-1]
-                year_match = re.search(r'(20\d{2})', name)
-                
-                if year_match:
-                    current_year = int(year_match.group(1))
-                
-                dt = datetime(current_year, 1, 1, tzinfo=timezone.utc)
-                timestamp = int(dt.timestamp())
-                
-                results.append({
-                    "id": f"QOJ_{raw_id}",
-                    "platform": "QOJ",
-                    "name": name,
-                    "url": f"https://qoj.ac{href}",
-                    "timestamp": timestamp,
-                    "duration": 18000
-                })
-                
-        return list({item['id']: item for item in results}.values())
-        
-    except Exception as e:
-        print(f"❌ QOJ 抓取异常: {e}")
-        return []
+def fetch_qoj(session):
+    from bs4 import BeautifulSoup
+    r=session.get("https://qoj.ac/contests",timeout=30)
+    r.raise_for_status()
+    soup=BeautifulSoup(r.text,"html.parser")
+    if not soup.select('a[href*="/contest/"]'):
+        raise RuntimeError("QOJ returned no contest links; login or page layout may have changed")
+    for a in soup.select('a[href*="/contest/"]'):
+        href=a.get("href","")
+        if not re.fullmatch(r"/contest/\d+(?:\?.*)?",href): continue
+        name=a.get_text(" ",strip=True)
+        if not name: continue
+        row=a.find_parent("tr")
+        cells=row.find_all("td",recursive=False) if row else []
+        duration=0
+        timestamp=0
+        if len(cells)>=3:
+            time_text=cells[1].get_text(" ",strip=True)
+            date_match=re.search(r"20\d{2}-\d{2}-\d{2}",time_text)
+            if date_match:
+                # Keep calendar day; don't infer the listing's timezone.
+                timestamp=int(datetime.strptime(date_match[0],"%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
+            duration_text=cells[2].get_text(" ",strip=True)
+            hours=re.search(r"(\d+)\s*hours?",duration_text,re.I)
+            minutes=re.search(r"(\d+)\s*minutes?",duration_text,re.I)
+            duration=(int(hours[1])*3600 if hours else 0)+(int(minutes[1])*60 if minutes else 0)
+        yield {"platform":"QOJ","name":name,"url":urljoin("https://qoj.ac",href),
+               "timestamp":timestamp,"duration":duration}
 
 def main():
-    existing_dict = load_existing_data()
-    print(f"📦 本地已加载 {len(existing_dict)} 条历史记录。")
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run",action="store_true")
+    parser.add_argument("--source",choices=["cf","qoj","all"],default="all")
+    args=parser.parse_args()
+    try:
+        import requests
+        import bs4
+    except ImportError:
+        parser.exit(1,"Missing dependencies. Run: python -m pip install -r requirements.txt\n")
+    from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
+    session=requests.Session()
+    session.headers["User-Agent"]="XCPC-Math-Finder/2.0 (public contest catalogue)"
+    session.mount("https://",HTTPAdapter(max_retries=Retry(total=2,backoff_factor=1,status_forcelist=[429,500,502,503,504])))
+    catalog=read(CATALOG)
+    review=read(REVIEW)
+    known=lookup_sources(catalog)
+    candidates={c["id"]:c for c in review["candidates"]}
+    errors={}
+    seen=set()
+    updated=0
+    for label,fetch in [("cf",fetch_cf),("qoj",fetch_qoj)]:
+        if args.source not in (label,"all"): continue
+        try:
+            for row in fetch(session):
+                sid=source_id(row["platform"],row["url"])
+                if sid in seen: continue
+                seen.add(sid)
+                meta=classify_candidate(row["name"])
+                if sid in known:
+                    # Preserve curator names and dates; queue observed source metadata for verification.
+                    if meta:
+                        review.setdefault("observations",{})[sid]={"name":row["name"],**meta,"timestamp":row["timestamp"]}
+                    continue
+                if not meta: continue
+                existing=candidates.get(sid,{})
+                if existing.get("decision")=="rejected": continue
+                matches=[c["id"] for c in catalog if c["year"]==meta["year"] and c["series"]==meta["series"] and meta["location"] and c["location"]==meta["location"]]
+                candidates[sid]={**existing,**row,**meta,"id":sid,"url":row["url"],"possible_matches":matches,"decision":existing.get("decision","pending")}
+                updated+=1
+        except Exception as exc:
+            errors[label]=str(exc)
+            print(label,"failed:",exc)
+    review["candidates"]=sorted(candidates.values(),key=lambda c:(c["scope"]!="likely_domestic",-c["year"],c["id"]))
+    if not args.dry_run: write(REVIEW,review)
+    print(f"Seen {len(seen)}, queued/updated {updated}, failures {list(errors)}; catalogue unchanged.")
+    return 1 if errors else 0
 
-    # 1. 先修复本地可能存在的脏数据
-    fixed_count = fix_legacy_timestamps(existing_dict)
-
-    # 2. 抓取新数据
-    all_fetched_data = fetch_cf_contests() + fetch_qoj_contests()
-    
-    added_count = 0
-    for item in all_fetched_data:
-        contest_id = item["id"]
-        if contest_id not in existing_dict:
-            existing_dict[contest_id] = item
-            added_count += 1
-            print(f"✨ 新增: [{item['platform']}] {item['name']}")
-
-    # 3. 只要有新增或者有修复，就执行写入
-    if added_count > 0 or fixed_count > 0:
-        final_list = list(existing_dict.values())
-        with open(FILE_PATH, "w", encoding="utf-8") as f:
-            json.dump(final_list, f, ensure_ascii=False, indent=4)
-        print(f"\n✅ 更新完成！新增 {added_count} 场，修复 {fixed_count} 场，总计：{len(final_list)} 场。")
-    else:
-        print("\n✅ 已经是最新数据，保护手动修改内容，未做任何覆写。")
-
-if __name__ == "__main__":
-    main()
+if __name__=="__main__":
+    raise SystemExit(main())

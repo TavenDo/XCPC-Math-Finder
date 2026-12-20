@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="xcpc-session" content="__ADMIN_TOKEN__">
+<title>XCPC 管理台</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#1d2939;--muted:#667085;--line:#e2e7ef;--blue:#2457d5;--navy:#15233e;--danger:#b42318;--ok:#067647}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:var(--navy);color:white;padding:15px 4%;display:flex;align-items:center;justify-content:space-between;gap:16px}header h1{font-size:20px;margin:0;font-weight:650;letter-spacing:.2px}.local{font-size:12px;color:#c5d4eb;display:flex;align-items:center;gap:8px}.local:before{content:"";width:8px;height:8px;background:#63d9a5;border-radius:50%}
+main{max-width:1360px;margin:24px auto;padding:0 24px 36px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.tabs{display:flex;gap:5px;background:#e7ebf2;border-radius:9px;padding:4px}.tab{background:transparent;color:#475467;border:0;border-radius:6px;padding:9px 20px;font-weight:600;cursor:pointer}.tab.active{background:white;color:var(--blue);box-shadow:0 1px 4px #18233817}
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:9px 14px;background:white;color:var(--ink);white-space:nowrap}button:hover{background:#f0f4ff}button.primary{background:var(--blue);color:white;border-color:var(--blue)}button.primary:hover{background:#1947b4}button:disabled{opacity:.55;cursor:wait}.small{padding:5px 9px;font-size:12px}.danger{color:var(--danger)}
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 3px 16px #19233808}.cardhead{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.cardhead h2{font-size:17px;margin:0}.cardbody{padding:20px}.muted{color:var(--muted);font-size:13px}.count{font-size:13px;color:var(--muted)}h3{font-size:14px;margin:20px 0 8px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 13px;margin:12px 0}.field{min-width:0;display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:600;color:#475467}input,textarea,select{width:100%;min-width:0;border:1px solid #ccd5e0;background:white;color:var(--ink);border-radius:7px;padding:9px 10px;font:inherit}input:focus,textarea:focus,select:focus{outline:2px solid #a8c4fe;outline-offset:1px}textarea{resize:vertical;min-height:76px}#quickProblem{min-height:110px;font:13px/1.6 Consolas,"Microsoft YaHei",monospace}#pNote{min-height:112px}.actions{display:flex;gap:9px;margin-top:14px;align-items:center;flex-wrap:wrap}.search{margin-bottom:12px}.list{max-height:685px;overflow:auto}.item{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}.item:first-child{border:0}.item strong{display:block;overflow-wrap:anywhere;font-weight:650}.item p{margin:4px 0 0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.item-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.tag{display:inline-block;font-size:11px;padding:2px 7px;margin:5px 4px 0 0;background:#edf2ff;color:#25469b;border-radius:4px}.tag.archived{background:#f1f2f4;color:#667085}.tag.candidate{background:#fff4db;color:#8a5400}.banner{min-height:28px;padding:5px 0;margin-bottom:6px;font-weight:600;color:var(--ok);white-space:pre-wrap;overflow-wrap:anywhere}.banner.error{color:var(--danger)}.hidden{display:none!important}.note{background:#f6f8fe;border:1px solid #e1e8fb;border-radius:7px;padding:9px;color:#475467;font-size:12px;margin-top:10px}.check{display:flex;align-items:center;gap:6px;font-size:12px}.check input{width:auto}.source{color:var(--blue);text-decoration:none;margin-right:9px;font-size:12px}.source:hover{text-decoration:underline}dialog{border:1px solid var(--line);border-radius:12px;width:min(650px,90vw);padding:22px;box-shadow:0 12px 50px #0003}dialog::backdrop{background:#14213d66}pre{max-height:280px;overflow:auto;white-space:pre-wrap;word-break:break-word;padding:12px;background:#f4f6fa;border-radius:6px;font-size:12px}#countLabel{font-size:13px;color:var(--muted)}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.list{max-height:450px}}@media(max-width:540px){main{padding:0 12px}.grid{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-wrap:wrap}.cardbody{padding:14px}header{padding:12px}.item{grid-template-columns:1fr}.item-actions{justify-content:flex-start}.tab{padding:8px 12px}}
+</style>
+</head>
+<body>
+<header><h1>XCPC-Math-Finder · 管理台</h1><div class="local">本机管理 · 127.0.0.1</div></header>
+<main>
+<div class="toolbar"><nav class="tabs"><button class="tab active" data-tab="problems">数学题库</button><button class="tab" data-tab="contests">比赛库</button></nav><div class="row"><span id="countLabel"></span><button id="refreshBtn">刷新数据</button><button id="publishBtn">检查并发布</button></div></div>
+<div id="banner" class="banner" role="status" aria-live="polite"></div>
+<section id="problems" class="layout">
+<article class="card">
+<div class="cardhead"><h2 id="pHeading">快速录题</h2><button class="small" id="newProblem">新建题目</button></div>
+<div class="cardbody">
+<label for="quickProblem">粘贴链接或简写记录</label>
+<textarea id="quickProblem" placeholder="https://codeforces.com/contest/2262/problem/C&#10;@DP @思维:拆贡献&#10;#Medium&#10;关键观察与思维路径……"></textarea>
+<div class="actions"><button class="primary" id="parseProblem">识别链接</button><button id="onlineProblem">联网补全题名</button></div>
+<div class="note">首行粘贴链接；@标签、#Medium 等可选；其余正文自动进入思维路径。按 Ctrl+Enter 识别。</div>
+<form id="problemForm">
+<div class="grid">
+<div class="field"><label for="pPlatform">平台</label><input id="pPlatform" required placeholder="Codeforces / QOJ"></div>
+<div class="field"><label for="pName">比赛名称</label><input id="pName" required></div>
+<div class="field full"><label for="pContestUrl">比赛链接</label><input id="pContestUrl" type="url" required></div>
+<div class="field"><label for="pId">题号</label><input id="pId" required placeholder="A / C2"></div>
+<div class="field"><label for="pTitle">题名（可选）</label><input id="pTitle"></div>
+<div class="field full"><label for="pUrl">题目直达链接（可选）</label><input id="pUrl" type="url"></div>
+<div class="field"><label for="pCategory">大类</label><select id="pCategory" required><option value="">请选择</option><option>计数问题</option><option>纯数论</option><option>线性代数</option><option>概率与期望</option><option>Ad-hoc</option><option>每日一题</option></select></div>
+<div class="field"><label for="pPrimary">主标签</label><input id="pPrimary" required placeholder="GCD / DP"></div>
+<div class="field"><label for="pDiff">难度</label><select id="pDiff" required><option value="">请选择</option><option>Template</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+<div class="field"><label for="pStatus">收录状态</label><select id="pStatus"><option value="approved">正式收录</option><option value="candidate">候选</option><option value="archived">归档</option></select></div>
+<div class="field"><label for="pKnowledge">知识点</label><input id="pKnowledge" placeholder="逗号分隔"></div>
+<div class="field"><label for="pAlgorithms">算法工具</label><input id="pAlgorithms" placeholder="逗号分隔"></div>
+<div class="field"><label for="pThinking">思维方法</label><input id="pThinking" placeholder="逗号分隔"></div>
+<div class="field"><label for="pOther">其他标签</label><input id="pOther" placeholder="逗号分隔"></div>
+<div class="field"><label for="pRating">平台 Rating（可选）</label><input id="pRating" type="number" min="0" step="1"></div>
+<div class="field"><label for="pRecommend">推荐度（可选）</label><select id="pRecommend"><option value="">未评价</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+<div class="field full"><label for="pNote">思维路径</label><textarea id="pNote" placeholder="关键观察、突破口、推导、坑点……"></textarea></div>
+</div>
+<div class="actions"><button class="primary" type="submit" id="saveProblem">确认收录</button><button type="button" id="clearProblem">清空</button></div>
+</form>
+</div>
+</article>
+<article class="card"><div class="cardhead"><h2>题目管理</h2><span class="count" id="problemCount"></span></div><div class="cardbody"><div class="row search"><input id="problemSearch" placeholder="搜索题目、比赛、标签或 ID"><select id="statusFilter" style="width:auto"><option value="">全部状态</option><option value="approved">正式</option><option value="candidate">候选</option><option value="archived">归档</option></select></div><div id="problemList" class="list"></div></div></article>
+</section>
+<section id="contests" class="layout hidden">
+<article class="card"><div class="cardhead"><h2>快速录入比赛</h2><button class="small" id="newContest">清空表单</button></div><div class="cardbody">
+<label for="quickContest">粘贴比赛链接</label>
+<textarea id="quickContest" placeholder="https://codeforces.com/gym/106565&#10;2026 CCPC 福建省赛（可选）"></textarea>
+<div class="actions"><button class="primary" id="parseContest">识别链接</button><button id="onlineContest">联网尝试获取名称</button></div>
+<form id="contestForm"><div class="grid">
+<div class="field"><label for="cPlatform">平台</label><input id="cPlatform" required></div><div class="field"><label for="cName">比赛原名（可选）</label><input id="cName"></div>
+<div class="field full"><label for="cUrl">比赛链接</label><input type="url" id="cUrl" required></div>
+<div class="field"><label for="cYear">年份</label><input id="cYear" type="number" min="2000" max="2100" required></div>
+<div class="field"><label for="cSeries">系列</label><select id="cSeries"><option>ICPC</option><option>CCPC</option></select></div>
+<div class="field"><label for="cLocation">国内赛站</label><input id="cLocation" required placeholder="福建 / 武汉"></div>
+<div class="field"><label for="cType">赛事类型</label><select id="cType" required><option value="">请选择</option><option value="provincial">省 / 市赛</option><option value="invitational">邀请赛</option><option value="regional">区域赛</option></select></div>
+<div class="field"><label for="cDate">比赛日期（可选）</label><input id="cDate" type="date"></div>
+<div class="field"><label for="cHours">时长（小时，未知填 0）</label><input id="cHours" type="number" min="0" max="24" step="0.01" value="0" required></div>
+<div class="field full"><label for="cMerge">关联已有赛事（同一赛事的其他平台）</label><select id="cMerge"><option value="">作为新赛事录入</option></select><label class="check"><input id="cSeparate" type="checkbox">确认同名 / 同年同赛站但确实是另一场比赛</label></div>
+</div><div class="actions"><button class="primary" type="submit" id="saveContest">确认录入</button></div></form>
+<div class="note">只收录国内 ICPC / CCPC 省市赛、邀请赛和区域赛。已有链接会被拦截；同年同站比赛需手动核对，不会自动合并。</div>
+</div></article>
+<article class="card"><div class="cardhead"><h2>已收录比赛</h2><span id="contestCount" class="count"></span></div><div class="cardbody"><input id="contestSearch" class="search" placeholder="搜索年份、地点、系列或平台"><div class="list" id="contestList"></div></div></article>
+</section>
+</main>
+<dialog id="publishDialog"><h2>发布数据到 GitHub</h2><p class="muted">仅发布已跟踪的题库、思维路径和比赛 JSON。若存在其他未提交文件或未推送提交，后台会拒绝发布，请先处理项目代码。</p><pre id="publishPreview">正在读取 Git 状态…</pre><div class="actions"><button class="primary" id="doPublish">确认提交并推送</button><button id="closePublish">取消</button></div></dialog>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const token=document.querySelector('meta[name="xcpc-session"]').content;
+let state={problems:[],notes:[],contests:[]},editId="";
+const types={provincial:"省/市赛",invitational:"邀请赛",regional:"区域赛",unspecified:"类型待核对"};
+const statuses={approved:"正式",candidate:"候选",archived:"归档"};
+function notice(s,error=false){$("banner").textContent=s;$("banner").classList.toggle("error",error)}
+async function api(path,body){
+ const options={headers:{"X-XCPC-Token":token}};
+ if(body!==undefined){options.method="POST";options.headers["Content-Type"]="application/json";options.body=JSON.stringify(body)}
+ const r=await fetch(path,options);let data;try{data=await r.json()}catch{throw new Error("管理服务返回异常")}
+ if(!r.ok)throw new Error(data.error||"请求失败");return data
+}
+async function run(button,fn){button.disabled=true;try{await fn()}catch(e){notice(e.message,true)}finally{button.disabled=false}}
+function value(id,v){$(id).value=v??""}
+function input(id){return $(id).value.trim()}
+function number(id){return input(id)===""?null:Number(input(id))}
+function el(tag,text,css){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(css)n.className=css;return n}
+function button(label,fn,css="small"){const b=el("button",label,css);b.type="button";b.onclick=fn;return b}
+function link(url,label){const a=el("a",label,"source");try{const u=new URL(url);if(!["https:","http:"].includes(u.protocol))return a;a.href=url;a.target="_blank";a.rel="noopener noreferrer"}catch{}return a}
+function switchTab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));["problems","contests"].forEach(x=>$(x).classList.toggle("hidden",x!==name))}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+async function refresh(){state=await api("/api/state");renderProblems();renderContests();renderMergeOptions();$("countLabel").textContent=state.problems.length+" 道题 · "+state.contests.length+" 场赛事"}
+function renderProblems(){
+ const q=input("problemSearch").toLowerCase(),status=input("statusFilter");
+ const rows=state.problems.filter(p=>(!status||(p.collection_status||"approved")===status)&&([p.id,p.title,p.platform,p.contest_name,p.problem_id,p.category,p.subcategory,...Object.values(p.tags||{}).flat()].join(" ").toLowerCase().includes(q))).reverse();
+ $("problemCount").textContent=rows.length+" 条";const list=$("problemList");list.replaceChildren();
+ if(!rows.length){list.append(el("p","没有匹配的题目","muted"));return}
+ for(const p of rows){const item=el("div",null,"item"),left=el("div"),actions=el("div",null,"item-actions");
+ left.append(el("strong",p.contest_name+" · "+p.problem_id+(p.title?" · "+p.title:"")));
+ left.append(el("p",p.platform+" / "+p.category+" / "+p.subcategory));
+ left.append(el("span",p.difficulty,"tag"),el("span",statuses[p.collection_status]||"正式","tag "+(p.collection_status||"")));
+ if(state.notes.some(n=>n.id===p.id))left.append(el("span","有思路","tag"));
+ left.append(document.createElement("br"),link(p.problem_url||p.contest_url,"打开题目"));
+ actions.append(button("编辑",()=>editProblem(p)));
+ const archived=p.collection_status==="archived";
+ const archive=button(archived?"恢复":"归档",()=>run(archive,async()=>{if(!confirm(archived?"恢复至正式题单？":"归档后不再参与训练，保留历史记录。继续？"))return;await api("/api/problems/status",{id:p.id,status:archived?"approved":"archived"});await refresh();notice("题目状态已更新")}),"small "+(archived?"":"danger"));actions.append(archive);item.append(left,actions);list.append(item)
+ }
+}
+function renderContests(){
+ const q=input("contestSearch").toLowerCase(),rows=state.contests.filter(c=>[c.name,c.id,c.year,c.series,c.location,types[c.type],...(c.sources||[]).map(s=>s.platform)].join(" ").toLowerCase().includes(q)).sort((a,b)=>b.timestamp-a.timestamp);
+ $("contestCount").textContent=rows.length+" 场";const list=$("contestList");list.replaceChildren();if(!rows.length){list.append(el("p","没有匹配的比赛","muted"));return}
+ for(const c of rows){const item=el("div",null,"item"),left=el("div"),actions=el("div",null,"item-actions");left.append(el("strong",c.name),el("p",types[c.type]||"类型待核对"));for(const s of c.sources||[])left.append(link(s.url,s.platform));actions.append(button("添加比赛入口",()=>{resetContest();value("cYear",c.year);value("cSeries",c.series);value("cLocation",c.location);value("cType",types[c.type]&&c.type!=="unspecified"?c.type:"");renderMergeOptions();value("cMerge",c.id);$("quickContest").focus();notice("粘贴该赛事的另一个平台比赛链接，再确认录入。")}));item.append(left,actions);list.append(item)}
+}
+function resetProblem(){editId="";$("problemForm").reset();value("quickProblem","");$("pHeading").textContent="快速录题";$("saveProblem").textContent="确认收录"}
+function editProblem(p){
+ resetProblem();editId=p.id;switchTab("problems");$("pHeading").textContent="编辑题目";$("saveProblem").textContent="保存修改";
+ const fields={pPlatform:"platform",pName:"contest_name",pContestUrl:"contest_url",pId:"problem_id",pTitle:"title",pUrl:"problem_url",pCategory:"category",pPrimary:"subcategory",pDiff:"difficulty",pStatus:"collection_status",pRating:"platform_rating",pRecommend:"recommendation"};
+ for(const [id,key] of Object.entries(fields))value(id,p[key]);if(!p.collection_status)value("pStatus","approved");
+ for(const [id,key] of Object.entries({pKnowledge:"knowledge",pAlgorithms:"algorithms",pThinking:"thinking",pOther:"other"}))value(id,(p.tags?.[key]||[]).join(", "));
+ value("pNote",state.notes.find(n=>n.id===p.id)?.thinking||"");notice("编辑 "+p.id+"（原 ID 保持不变）");window.scrollTo({top:0,behavior:"smooth"})
+}
+$("parseProblem").onclick=()=>run($("parseProblem"),async()=>{
+ const x=await api("/api/parse",{mode:"problem",raw:input("quickProblem")});
+ if(x.existing_id){const old=state.problems.find(p=>p.id===x.existing_id);if(old){editProblem(old);notice("该题已收录，已打开编辑表单；未自动覆盖原思路。");return}}
+ const pasted=input("quickProblem");resetProblem();value("quickProblem",pasted);
+ value("pPlatform",x.platform);value("pName",x.contest_name);value("pContestUrl",x.contest_url);value("pId",x.problem_id);value("pUrl",x.problem_url);
+ const s=x.shorthand;if(x.suggested_category)value("pCategory",x.suggested_category);if(s?.primary)value("pPrimary",s.primary);if(s?.difficulty)value("pDiff",s.difficulty);if(s?.thinking)value("pNote",s.thinking);
+ for(const [id,key] of Object.entries({pKnowledge:"knowledge",pAlgorithms:"algorithms",pThinking:"thinking",pOther:"other"}))if(s?.tags?.[key]?.length)value(id,s.tags[key].join(", "));
+ notice(x.warning||"已识别链接，请补充主标签、难度等评价")
+});
+$("quickProblem").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();$("parseProblem").click()}});
+$("onlineProblem").onclick=()=>run($("onlineProblem"),async()=>{const url=input("pUrl")||input("quickProblem").split("\n")[0];const x=await api("/api/online",{mode:"problem",url});if(x.title)value("pTitle",x.title);notice(x.warning||"已补全题名")});
+$("problemForm").onsubmit=e=>{e.preventDefault();run($("saveProblem"),async()=>{
+ const payload={edit_id:editId,platform:input("pPlatform"),contest_name:input("pName"),contest_url:input("pContestUrl"),problem_id:input("pId"),title:input("pTitle"),problem_url:input("pUrl"),category:input("pCategory"),subcategory:input("pPrimary"),difficulty:input("pDiff"),collection_status:input("pStatus"),tags:{knowledge:input("pKnowledge"),algorithms:input("pAlgorithms"),thinking:input("pThinking"),other:input("pOther")},platform_rating:number("pRating"),recommendation:number("pRecommend"),thinking:input("pNote")};
+ const p=await api("/api/problems/save",payload);resetProblem();await refresh();notice("已保存 "+p.id)
+ })};
+function resetContest(){$("contestForm").reset();value("quickContest","");value("cYear",new Date().getFullYear());renderMergeOptions()}
+function renderMergeOptions(){
+ const old=input("cMerge"),y=number("cYear"),series=input("cSeries"),place=input("cLocation");
+ const options=state.contests.filter(c=>c.year===y&&c.series===series&&c.location===place);
+ $("cMerge").replaceChildren(new Option("作为新赛事录入",""),...options.map(c=>new Option(c.name+" · "+(types[c.type]||"待核对")+" · "+c.id,c.id)));
+ if(options.some(c=>c.id===old))value("cMerge",old)
+}
+for(const id of ["cYear","cSeries","cLocation"])$(id).addEventListener("input",renderMergeOptions);
+function fillContestName(name){
+ if(!name)return;value("cName",name);
+ const match=name.match(/(20\d{2})\s*(ICPC|CCPC|IC|CC)\s*([\u4e00-\u9fff]+)/i);
+ if(match){value("cYear",match[1]);value("cSeries",({IC:"ICPC",CC:"CCPC"})[match[2].toUpperCase()]||match[2].toUpperCase());const loc=match[3].replace(/省赛|市赛|邀请赛|区域赛/g,"");if(loc)value("cLocation",loc)}
+ const type=/省赛|市赛|provincial/i.test(name)?"provincial":/邀请赛|invitational/i.test(name)?"invitational":/区域赛|regional/i.test(name)?"regional":"";if(type)value("cType",type);renderMergeOptions()
+}
+$("parseContest").onclick=()=>run($("parseContest"),async()=>{
+ const [url,...lines]=input("quickContest").split("\n");const c=await api("/api/parse",{mode:"contest",raw:url});
+ value("cPlatform",c.platform);value("cUrl",c.contest_url);
+ if(c.contest_id){value("cName",c.contest_name);value("cYear",c.year);value("cSeries",c.series);value("cLocation",c.location);value("cType",c.type==="unspecified"?"":c.type);renderMergeOptions();notice("该比赛入口已收录："+c.contest_id,true);return}
+ if(lines.join(" ").trim())fillContestName(lines.join(" ").trim());renderMergeOptions();notice("链接识别完成，确认年份、赛站、类型后录入")
+});
+$("onlineContest").onclick=()=>run($("onlineContest"),async()=>{const url=input("cUrl")||input("quickContest").split("\n")[0];const x=await api("/api/online",{mode:"contest",url});if(x.name)fillContestName(x.name);notice(x.warning||"已获取赛事名称，请核对地点和类型")});
+$("contestForm").onsubmit=e=>{e.preventDefault();run($("saveContest"),async()=>{
+ const c=await api("/api/contests/save",{platform:input("cPlatform"),url:input("cUrl"),name:input("cName"),year:number("cYear"),series:input("cSeries"),location:input("cLocation"),type:input("cType"),date:input("cDate"),duration:Math.round(Number(input("cHours"))*3600),merge_id:input("cMerge"),confirm_separate:$("cSeparate").checked});
+ resetContest();await refresh();notice("比赛已保存："+c.name)
+ })};
+$("newProblem").onclick=$("clearProblem").onclick=resetProblem;$("newContest").onclick=resetContest;
+$("problemSearch").oninput=$("statusFilter").onchange=renderProblems;$("contestSearch").oninput=renderContests;
+$("refreshBtn").onclick=()=>run($("refreshBtn"),async()=>{await refresh();notice("数据已刷新")});
+$("publishBtn").onclick=()=>run($("publishBtn"),async()=>{const x=await api("/api/git/preview",{});$("publishPreview").textContent=(x.status||"工作区干净")+"\n\n"+(x.diff||"没有待发布的数据改动");$("publishDialog").showModal()});
+$("closePublish").onclick=()=>$("publishDialog").close();
+$("doPublish").onclick=()=>run($("doPublish"),async()=>{if(!confirm("确认将当前数据提交并推送至仓库？"))return;const x=await api("/api/git/publish",{confirm:true});$("publishDialog").close();notice(x.message||"已发布")});
+resetContest();refresh().catch(e=>notice(e.message,true));
+</script>
+</body>
+</html>

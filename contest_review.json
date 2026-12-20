@@ -1,0 +1,1046 @@
+{
+  "schema_version": 1,
+  "migration_removed": {
+    "duration=-1": 586,
+    "outside_scope": 61
+  },
+  "matches": [
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_105544"
+      ],
+      "sources": [
+        {
+          "id": "CF_105544",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105544",
+          "original_name": "2023 ICPC 桃园",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "CF_105544"
+          ]
+        },
+        {
+          "id": "QOJ_2768",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/2768",
+          "original_name": "2023 ICPC 桃园",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_2768"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_105941"
+      ],
+      "sources": [
+        {
+          "id": "CF_105941",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105941",
+          "original_name": "2025 CCPC 郑州",
+          "timestamp": 1748826000,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_105941"
+          ]
+        },
+        {
+          "id": "QOJ_2661",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/2661?v=1",
+          "original_name": "2025 CCPC 郑州",
+          "timestamp": 1735689600,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_2661?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_106252"
+      ],
+      "sources": [
+        {
+          "id": "CF_106252",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/106252",
+          "original_name": "2025 ICPC 沈阳",
+          "timestamp": 1763254800,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_106252"
+          ]
+        },
+        {
+          "id": "QOJ_2641",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/2641?v=1",
+          "original_name": "2025 ICPC 沈阳",
+          "timestamp": 1735689600,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_2641?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_104619"
+      ],
+      "sources": [
+        {
+          "id": "CF_104619",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/104619",
+          "original_name": "2023 ICPC 台湾",
+          "timestamp": 1694826000,
+          "duration": 10800,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_104619"
+          ]
+        },
+        {
+          "id": "QOJ_2623",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/2623",
+          "original_name": "2023 ICPC 台湾",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_2623"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_105383"
+      ],
+      "sources": [
+        {
+          "id": "CF_105383",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105383",
+          "original_name": "2024 ICPC 台湾",
+          "timestamp": 1725670800,
+          "duration": 10800,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_105383"
+          ]
+        },
+        {
+          "id": "QOJ_2622",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/2622",
+          "original_name": "2024 ICPC 台湾",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_2622"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_106084"
+      ],
+      "sources": [
+        {
+          "id": "CF_106084",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/106084",
+          "original_name": "2025 ICPC 台湾",
+          "timestamp": 1758330000,
+          "duration": 10800,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_106084"
+          ]
+        },
+        {
+          "id": "QOJ_2621",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/2621",
+          "original_name": "2025 ICPC 台湾",
+          "timestamp": 1735689600,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_2621"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "same_short_name_multiple_events",
+      "contest_ids": [
+        "QOJ_2609",
+        "QOJ_2025",
+        "CF_105901"
+      ],
+      "sources": [
+        {
+          "id": "QOJ_2609",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/2609?v=1",
+          "original_name": "2025 ICPC 武汉",
+          "timestamp": 1735689600,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_2609?v=1"
+          ]
+        },
+        {
+          "id": "QOJ_2025",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/2025?v=1",
+          "original_name": "2025 ICPC 武汉",
+          "timestamp": 1735689600,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_2025?v=1"
+          ]
+        },
+        {
+          "id": "CF_105901",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105901",
+          "original_name": "2025 ICPC 武汉",
+          "timestamp": 1745632800,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_105901"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_106161"
+      ],
+      "sources": [
+        {
+          "id": "CF_106161",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/106161",
+          "original_name": "2025 ICPC 成都",
+          "timestamp": 1761441000,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_106161"
+          ]
+        },
+        {
+          "id": "QOJ_2567",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/2567?v=1",
+          "original_name": "2025 ICPC 成都",
+          "timestamp": 1735689600,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_2567?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_104768"
+      ],
+      "sources": [
+        {
+          "id": "CF_104768",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/104768",
+          "original_name": "2023 CCPC 桂林",
+          "timestamp": 1698541200,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_104768"
+          ]
+        },
+        {
+          "id": "QOJ_1404",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1404?v=1",
+          "original_name": "2023 CCPC 桂林",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1404?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_104787"
+      ],
+      "sources": [
+        {
+          "id": "CF_104787",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/104787",
+          "original_name": "2023 CCPC 秦皇岛",
+          "timestamp": 1697331600,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_104787"
+          ]
+        },
+        {
+          "id": "QOJ_1411",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1411?v=1",
+          "original_name": "2023 CCPC 秦皇岛",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1411?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_104821"
+      ],
+      "sources": [
+        {
+          "id": "CF_104821",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/104821",
+          "original_name": "2023 ICPC 南京",
+          "timestamp": 1699147800,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_104821"
+          ]
+        },
+        {
+          "id": "QOJ_1435",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1435?v=1",
+          "original_name": "2023 ICPC 南京",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1435?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_104857"
+      ],
+      "sources": [
+        {
+          "id": "CF_104857",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/104857",
+          "original_name": "2023 ICPC 合肥",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "CF_104857"
+          ]
+        },
+        {
+          "id": "QOJ_1440",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1440?v=1",
+          "original_name": "2023 ICPC 合肥",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1440?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_104869"
+      ],
+      "sources": [
+        {
+          "id": "CF_104869",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/104869",
+          "original_name": "2023 ICPC 沈阳",
+          "timestamp": 1699750800,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_104869"
+          ]
+        },
+        {
+          "id": "QOJ_1449",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1449?v=1",
+          "original_name": "2023 ICPC 沈阳",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1449?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_104891"
+      ],
+      "sources": [
+        {
+          "id": "CF_104891",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/104891",
+          "original_name": "2023 ICPC 澳门",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "CF_104891"
+          ]
+        },
+        {
+          "id": "QOJ_1459",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1459?v=1",
+          "original_name": "2023 ICPC 澳门",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1459?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_104901"
+      ],
+      "sources": [
+        {
+          "id": "CF_104901",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/104901",
+          "original_name": "2023 ICPC 济南",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "CF_104901"
+          ]
+        },
+        {
+          "id": "QOJ_1472",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1472?v=1",
+          "original_name": "2023 ICPC 济南",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1472?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_104976"
+      ],
+      "sources": [
+        {
+          "id": "CF_104976",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/104976",
+          "original_name": "2023 ICPC 杭州",
+          "timestamp": 1702170000,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_104976"
+          ]
+        },
+        {
+          "id": "QOJ_1516",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1516?v=1",
+          "original_name": "2023 ICPC 杭州",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1516?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "same_short_name_multiple_events",
+      "contest_ids": [
+        "CF_105158",
+        "CF_105632",
+        "QOJ_1873"
+      ],
+      "sources": [
+        {
+          "id": "CF_105158",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105158",
+          "original_name": "2024 CCPC 郑州",
+          "timestamp": 1715477400,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_105158"
+          ]
+        },
+        {
+          "id": "CF_105632",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105632",
+          "original_name": "2024 CCPC 郑州",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "CF_105632"
+          ]
+        },
+        {
+          "id": "QOJ_1873",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1873?v=1",
+          "original_name": "2024 CCPC 郑州",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1873?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_105170"
+      ],
+      "sources": [
+        {
+          "id": "CF_105170",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105170",
+          "original_name": "2024 CCPC 长春",
+          "timestamp": 1715994000,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_105170"
+          ]
+        },
+        {
+          "id": "QOJ_1996",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1996?v=1",
+          "original_name": "2024 CCPC 长春",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1996?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_105385"
+      ],
+      "sources": [
+        {
+          "id": "CF_105385",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105385",
+          "original_name": "2024 CCPC 山东",
+          "timestamp": 1716687000,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_105385"
+          ]
+        },
+        {
+          "id": "QOJ_1801",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1801",
+          "original_name": "2024 CCPC 山东",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1801"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "same_short_name_multiple_events",
+      "contest_ids": [
+        "CF_105588",
+        "QOJ_1871"
+      ],
+      "sources": [
+        {
+          "id": "CF_105588",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105588",
+          "original_name": "2024 ICPC 昆明",
+          "timestamp": 1733016600,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_105588"
+          ]
+        },
+        {
+          "id": "QOJ_1871",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1871?v=1",
+          "original_name": "2024 ICPC 昆明",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1871?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_105459"
+      ],
+      "sources": [
+        {
+          "id": "CF_105459",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105459",
+          "original_name": "2024 CCPC 哈尔滨",
+          "timestamp": 1729387200,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_105459"
+          ]
+        },
+        {
+          "id": "QOJ_1817",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1817?v=1",
+          "original_name": "2024 CCPC 哈尔滨",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1817?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "same_short_name_multiple_events",
+      "contest_ids": [
+        "CF_105471",
+        "QOJ_1784",
+        "QOJ_1291"
+      ],
+      "sources": [
+        {
+          "id": "CF_105471",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105471",
+          "original_name": "2023 ICPC 西安",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "CF_105471"
+          ]
+        },
+        {
+          "id": "QOJ_1784",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1784?v=1",
+          "original_name": "2023 ICPC 西安",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1784?v=1"
+          ]
+        },
+        {
+          "id": "QOJ_1291",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1291",
+          "original_name": "2023 ICPC 西安",
+          "timestamp": 1672531200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1291"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_105484"
+      ],
+      "sources": [
+        {
+          "id": "CF_105484",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105484",
+          "original_name": "2024 ICPC 南京",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "CF_105484"
+          ]
+        },
+        {
+          "id": "QOJ_1828",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1828?v=1",
+          "original_name": "2024 ICPC 南京",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1828?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_105486"
+      ],
+      "sources": [
+        {
+          "id": "CF_105486",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105486",
+          "original_name": "2024 ICPC 成都",
+          "timestamp": 1729991100,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_105486"
+          ]
+        },
+        {
+          "id": "QOJ_1821",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1821?v=1",
+          "original_name": "2024 ICPC 成都",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1821?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_105540"
+      ],
+      "sources": [
+        {
+          "id": "CF_105540",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105540",
+          "original_name": "2024 CCPC 济南",
+          "timestamp": 1729990800,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_105540"
+          ]
+        },
+        {
+          "id": "QOJ_1843",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1843?v=1",
+          "original_name": "2024 CCPC 济南",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1843?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_105578"
+      ],
+      "sources": [
+        {
+          "id": "CF_105578",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105578",
+          "original_name": "2024 ICPC 沈阳",
+          "timestamp": 1732410000,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_105578"
+          ]
+        },
+        {
+          "id": "QOJ_1865",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1865?v=1",
+          "original_name": "2024 ICPC 沈阳",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1865?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_105657"
+      ],
+      "sources": [
+        {
+          "id": "CF_105657",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/105657",
+          "original_name": "2024 ICPC 杭州",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "CF_105657"
+          ]
+        },
+        {
+          "id": "QOJ_1893",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1893?v=1",
+          "original_name": "2024 ICPC 杭州",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1893?v=1"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_106030"
+      ],
+      "sources": [
+        {
+          "id": "CF_106030",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/106030",
+          "original_name": "2024 CCPC 重庆",
+          "timestamp": 1731200400,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_106030"
+          ]
+        },
+        {
+          "id": "QOJ_1840",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1840",
+          "original_name": "2024 CCPC 重庆",
+          "timestamp": 1704067200,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1840"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_106534"
+      ],
+      "sources": [
+        {
+          "id": "CF_106534",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/106534",
+          "original_name": "2026 CCPC 黑龙江",
+          "timestamp": 1778288400,
+          "duration": 18000,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_106534"
+          ]
+        },
+        {
+          "id": "QOJ_3768",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/3768",
+          "original_name": "2026 CCPC 黑龙江",
+          "timestamp": 1767225600,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_3768"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "confirm_same_event_and_type",
+      "contest_ids": [
+        "CF_106570"
+      ],
+      "sources": [
+        {
+          "id": "CF_106570",
+          "platform": "Codeforces",
+          "url": "https://codeforces.com/gym/106570",
+          "original_name": "2026 ICPC 四川",
+          "timestamp": 1780448400,
+          "duration": 18300,
+          "date_precision": "day",
+          "legacy_ids": [
+            "CF_106570"
+          ]
+        },
+        {
+          "id": "QOJ_3789",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/3789",
+          "original_name": "2026 ICPC 四川",
+          "timestamp": 1767225600,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_3789"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "same_short_name_multiple_events",
+      "contest_ids": [
+        "QOJ_1339",
+        "QOJ_1187"
+      ],
+      "sources": [
+        {
+          "id": "QOJ_1339",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1339?v=1",
+          "original_name": "2018 ICPC 青岛",
+          "timestamp": 1514764800,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1339?v=1"
+          ]
+        },
+        {
+          "id": "QOJ_1187",
+          "platform": "QOJ",
+          "url": "https://qoj.ac/contest/1187",
+          "original_name": "2018 ICPC 青岛",
+          "timestamp": 1514764800,
+          "duration": 18000,
+          "date_precision": "year",
+          "legacy_ids": [
+            "QOJ_1187"
+          ]
+        }
+      ]
+    }
+  ],
+  "candidates": []
+}

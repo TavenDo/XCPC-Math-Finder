@@ -533,7 +533,7 @@
                             <td>${getPlatformBadge(mathInfo.platform)}</td>
                             <td><span style="color:#7f8c8d;">${mathInfo.category}</span> / <strong>${mathInfo.subcategory || '综合'}</strong></td>
                             <td><strong>${mathInfo.contest_name}</strong> - Problem ${mathInfo.problem_id}</td>
-                            <td><a href="${mathInfo.contest_url}" target="_blank" class="link-btn">去复习 🚀</a></td>
+                            <td><a href="${mathInfo.problem_url || mathInfo.contest_url}" target="_blank" rel="noopener" class="link-btn">去复习 🚀</a></td>
                         </tr>
                     `;
                 } else {
@@ -565,10 +565,17 @@
             
             // 读取本地做题进度，优先筛选未做的数学题
             const doneMap = JSON.parse(localStorage.getItem('math_done_records')) || {};
-            let candidates = globalMathData.filter(p => !doneMap[p.id]);
+            const approved = globalMathData.filter(p => (p.collection_status || 'approved') === 'approved');
+            if (!approved.length) {
+                document.getElementById('random-title').innerText = '暂无已审核题目';
+                document.getElementById('random-tags').innerHTML = '';
+                document.getElementById('random-link').style.display = 'none';
+                return;
+            }
+            let candidates = approved.filter(p => !doneMap[p.id]);
             
             // 如果全部做完了，则在总题库中随机
-            if (candidates.length === 0) candidates = globalMathData;
+            if (candidates.length === 0) candidates = approved;
 
             const randomIndex = Math.floor(Math.random() * candidates.length);
             const p = candidates[randomIndex];
@@ -582,7 +589,7 @@
             `;
             
             const linkBtn = document.getElementById('random-link');
-            linkBtn.href = p.contest_url || '#';
+            linkBtn.href = p.problem_url || p.contest_url || '#';
             linkBtn.style.display = 'inline-block';
         }
 
